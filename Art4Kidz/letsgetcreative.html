@@ -9,11 +9,11 @@
 </head>
 
 <body>
-     <div id="titleheader">
-    <h1 id="h1heading">&#127912;  Art 4 Kidz &#127912;</h1>
-     </div>
+    <div id="titleheader">
+        <h1 id="h1heading">&#127912; Art 4 Kidz &#127912;</h1>
+    </div>
 
-  <div id="leftnav">
+    <div id="leftnav">
         <div class="nav-item">&#127968; <a href="index.html">Home</a></div>
         <div class="nav-item">&#128161; <a href="about.html">About</a></div>
         <div class="nav-item">&#128444; <a href="randomartgenerator.html">Random Art Generator</a></div>
@@ -22,41 +22,52 @@
     </div>
 
     <div id="content">
-           <div id="pageheader">
-     <h2> &#9889; Let's get creative! &#9889;</h2>
-    </div>
+        <div id="pageheader">
+            <h2> &#9889; Let's get creative! &#9889;</h2>
+        </div>
 
-<div class="card">
-        <h2>Here's a list of materials you can use to start getting creative:</h2>
+        <div class="card">
+            <h2>Here's a list of materials you can use to start getting creative:</h2>
             <p>&#128397; crayons &#128397;</p>
             <p>&#127912; paint &#127912;</p>
-           <p>&#9999; pencils &#9999;</p> 
-           <p>&#128992; play-doh &#128992;</p> 
-           <p>&#128394; markers &#128394;</p>
-           <p>&#129440; slime &#129440;</p> 
-           <p>&#129521; chalk &#129521;</p> 
-                <br>
+            <p>&#9999; pencils &#9999;</p>
+            <p>&#128992; play-doh &#128992;</p>
+            <p>&#128394; markers &#128394;</p>
+            <p>&#129440; slime &#129440;</p>
+            <p>&#129521; chalk &#129521;</p>
+            <br>
             <h3>What should you use? Click the button below to choose a random material!</h3>
-            <p>Once you have the material to work with, try creating art about your favorite thing. It can be your cat, your best friend, your baseball bat... anything!</p>
 </div>
-            
+            <button class="button" onclick="creative()">Let's Get Creative!</button>
+            <h2 id="demo">&nbsp;</h2> <!-- adding &nbsp; here so that we don't have issues validating -->
 
-       <button class="button" onclick="creative()">Let's Get Creative!</button>
-<h2 id="demo">&nbsp;</h2> <!-- adding &nbsp; here so that we don't have issues validating -->
-
-<script>
-    function creative() {
-        let myList = ["CRAYONS!", "MARKERS!", "PAINT!", "PENCILS!", "PLAY-DOH!", "SLIME!", "CHALK!"];
-        //Math.random gives you a random decimal number, then multiplied by list length, which is 7, gives you something between 0-7.  
-        //Math.floor will remove the decimal so it's a whole number, and then this number corresponds to the position of the word in the list.
-        let randomIndex = Math.floor(Math.random() * myList.length);
-        document.getElementById("demo").innerHTML = myList[randomIndex];
-    }
-</script>
-
-
-    </div>
-<div class="copyright">&#169; alexandra liggett &amp; deanna dibenedetto 2026</div>
+            <script>
+                function creative() {
+                    let myList = ["CRAYONS!", "MARKERS!", "PAINT!", "PENCILS!", "PLAY-DOH!", "SLIME!", "CHALK!"];
+                    //Math.random gives you a random decimal number, then multiplied by list length, which is 7, gives you something between 0-7.  
+                    //Math.floor will remove the decimal so it's a whole number, and then this number corresponds to the position of the word in the list.
+                    let randomIndex = Math.floor(Math.random() * myList.length);
+                    document.getElementById("demo").innerHTML = myList[randomIndex];
+                }
+            </script>
+            <div class="card">
+            <h3>Activity Time!</h3>
+            <p>Once you have the material to work with, try creating art about your favorite thing. It can be your cat,
+                your best friend, your baseball bat... anything! After you make a piece of art with one material, try
+                another! Which material did you like working with best and why? Now pick another thing you like, and try
+                making an artwork out of a new random material. Which is your favorite so far? Write down a few
+                sentences explaining why you like using that material and what you like about the art you created. You
+                can even try using two materials in one artwork to make a mixed-media work of art! This combines more
+                than one material to create the artwork. Click the button twice in a row to see which two materials you
+                can try combining! Do you prefer to use one material or two together to make your artwork? Many artists
+                use more than one material when they create their artwork, so the sky is the limit with what you can use
+                to get creative with your artwork at home and at school. Can you think of anything else not on this list
+                that you would like to try to make art with? Write down a list and see if you can find any of these
+                materials to use the next time you do this activity.
+            </p>
+            </div>
+        </div>
+        <div class="copyright">&#169; alexandra liggett &amp; deanna dibenedetto 2026</div>
 </body>
 
 </html>

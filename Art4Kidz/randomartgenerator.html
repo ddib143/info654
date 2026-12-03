@@ -2,62 +2,93 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <title>Random Art Generator</title>
-    <link rel="stylesheet" type="text/css" href="stylesheet.css">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <title>Random Art Generator</title>
+  <link rel="stylesheet" type="text/css" href="stylesheet.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
 
 <body>
-     <div id="titleheader">
-     <h1 id="h1heading">&#127912;  Art 4 Kidz &#127912;</h1>
+  <div id="titleheader">
+    <h1 id="h1heading">&#127912; Art 4 Kidz &#127912;</h1>
+  </div>
+
+  <div id="leftnav">
+    <div class="nav-item">&#127968; <a href="index.html">Home</a></div>
+    <div class="nav-item">&#128161; <a href="about.html">About</a></div>
+    <div class="nav-item">&#128444; <a href="randomartgenerator.html">Random Art Generator</a></div>
+    <div class="nav-item">&#128397; <a href="letsgetcreative.html">Let's Get Creative!</a></div>
+    <div class="nav-item">&#127963; <a href="resources.html">Resources for Parents &amp; Teachers</a></div>
+  </div>
+
+  <div id="content">
+
+    <div id="pageheader">
+      <h2>&#128444; Random Art Generator &#128444;</h2>
     </div>
-   
 
-<div id="leftnav">
-        <div class="nav-item">&#127968; <a href="index.html">Home</a></div>
-        <div class="nav-item">&#128161; <a href="about.html">About</a></div>
-        <div class="nav-item">&#128444; <a href="randomartgenerator.html">Random Art Generator</a></div>
-        <div class="nav-item">&#128397; <a href="letsgetcreative.html">Let's Get Creative!</a></div>
-        <div class="nav-item">&#127963; <a href="resources.html">Resources for Parents &amp; Teachers</a></div>
-    </div>
+    <div class="card">
+      <h3>Let's get inspired and explore some art! </h3>
 
-    <div id="content">
-
-           <div id="pageheader">
-     <h2>&#128444; Random Art Generator &#128444;</h2>
-    </div>
-
-        <div class="card">
-        <h3>Let's get inspired and explore some art! </h3>
-          
-          <p>Click the button below to see art from the Art Institute of Chicago and 
-            spend 5-10 minutes looking at the image. What materials do you think were used? What do you notice about the style?
-            When do you think this was created? What is something that you like or that you don't like?
-          </p>
+      <p>Click the button below to see art from the Art Institute of Chicago and
+        spend 5-10 minutes looking at the image. What materials do you think were used? What do you notice about the
+        style?
+        When do you think this was created? What is something that you like or that you don't like?
+      </p>
 </div>
 
-<button class="button" onclick="getRandomArt()">Show Me Art!</button>
-<br>
-<img id="art" src="" alt="Randomly generated artwork from the Art Institute of Chicago" style="max-width: 30%;">
+    <button class="button" onclick="getRandomArt()">Show Me Art!</button>
+    <br>
+    <img id="art" src="data:," alt="Randomly generated artwork" style="max-width: 30%; display: none; margin: 0 auto;">
+    <!-- data:, means "an empty piece of plain text." The browser has nothing to download, and since it isn't a real image, it simply fails to render one. Combined with display: none, nothing ever shows. -->
 
-<script>
-  async function getRandomArt() {
-    let page = Math.floor(Math.random() * 1000) + 1;
-    let url = `https://api.artic.edu/api/v1/artworks/search?query[term][is_public_domain]=true&limit=1&page=${page}&fields=image_id`;
-
-    let response = await fetch(url);
-    let json = await response.json();
-    let id = json.data[0].image_id;
-
-    if (!id) return getRandomArt(); // no image on this one, pick another
-    document.getElementById("art").src = `${json.config.iiif_url}/${id}/full/843,/0/default.jpg`;
-  }
-</script>
-    </div>
+    <script>
+      async function getRandomArt() { // Defines the function. async lets it use await inside, so it can wait for the API without freezing the page.
+        const page = Math.floor(Math.random() * 1000) + 1; //Picks a random whole number from 1 to 1000. Math.random() gives a decimal between 0 and 1, multiplying by 1000 stretches it, Math.floor rounds down, and + 1 shifts the range from 0-999 to 1-1000.
+        const url = `https://api.artic.edu/api/v1/artworks/search?query[term][is_public_domain]=true&limit=1&page=${page}&fields=image_id`;
+        // Builds the API request address: query[term][is_public_domain]=true only includes public domain artworks. 
+        // limit=1 returns one artwork per page. 
+        // page=${page} uses the random number, so each page is a different artwork.
+        // fields=image_id asks for only the image ID, nothing else.
 
 
-    <div class="copyright">&#169; alexandra liggett &amp; deanna dibenedetto 2026</div>
+        try { // Starts a block that catches errors, so a failure doesn't break the page.
+          const json = await (await fetch(url)).json(); //Two steps in one line. The inner await fetch(url) sends the request and waits for the response. The outer await ... .json() waits while the response is converted into a JavaScript object.
+          const id = json.data?.[0]?.image_id; //Reaches into the result for the first artwork's image_id. The ?. means "if this doesn't exist, stop and return undefined instead of crashing." That's what protects against empty results.
+          if (!id) return; // no image this time, just click again
+
+          const img = document.getElementById("art"); //Finds the <img> element on the page by its id.
+          img.src = `${json.config.iiif_url}/${id}/full/843,/0/default.jpg`; //Sets the image address. he API supplies the base image server URL in json.config.iiif_url, and the rest requests the full image, 843 pixels wide, in default quality, as a JPG.
+          img.style.display = "block"; //Makes the hidden image visible. block is also what allows margin: 0 auto to center it.
+        } catch (e) {
+          console.error(e); //If anything in the try block fails, such as a network error, this logs the problem to the browser console instead of crashing.
+
+          //const declares a variable that can't be reassigned after it's set, while let allows reassignment. Every variable in this code (page, url, json, id, img) gets assigned once and never changes, so const is the better fit.
+        }
+      }
+    </script>
+
+  <div class="card">
+  <h3>Activity Time!</h3>
+
+    <p>After viewing the image, write down three words that come into your mind. Take a few minutes to make your own
+      drawing based on the words you wrote down. Now look back at the random artwork. What are the similarities and
+      differences between your drawing and the artwork? What do you think the artist was thinking or trying to
+      communicate with their artwork? What feelings does the artwork make you think of? Does your drawing have similar
+      or different feelings? Write a few emotions down that your artwork makes you think of (happy, sad, angry, silly,
+      etc.). What colors could you add to your drawing that would express these emotions? Now try adding some color! How
+      does the artwork change after this addition? Now generate another artwork and continue this activity several more times!</p>
+    <br>
+    <p>Bonus: Visit the Art Institute of Chicago and see how many random artworks from the activity you can find!
+    Write down how the artwork looks different online versus in-person. What do you notice about the artwork that you
+    didn't see before? Do you prefer to see the works generated randomly online, or visit the museum in person. Why?
+    Write down a few sentences to describe your thoughts. Then, pick out your favorite artwork that you saw at the museum and
+    write down a few sentences explaining why you like it.</p>
+
+  </div>
+</div>
+
+  <div class="copyright">&#169; alexandra liggett &amp; deanna dibenedetto 2026</div>
 </body>
 
 </html>
