@@ -1,5 +1,4 @@
 @import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Fredoka:wght@400;500;600;700&display=swap');
-/*pulling fonts*/
 
 
 body {
@@ -64,15 +63,12 @@ h2 {
     box-sizing: border-box;
 }
 
-/* visited link */
 a:visited {
     color: #783ff2;
 }
-/* mouse over link */
 a:hover {
     color: #ef32cc;
 }
-/* selected link */
 a:active {
     color: #e8eb4a;
 }
@@ -159,7 +155,7 @@ table, th, td {
     text-align: center;
 }
 
-/* this helps the nav switch to a clean wrapping horizontal bar on top on mobile */
+/* for mobile */
 @media (max-width: 768px) {
     h1 {
         font-size: 2.2em;

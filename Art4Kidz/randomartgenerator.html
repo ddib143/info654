@@ -40,30 +40,25 @@
     <button class="button" onclick="getRandomArt()">Show Me Art!</button>
     <br>
     <img id="art" src="data:," alt="Randomly generated artwork" style="max-width: 30%; display: none; margin: 0 auto;">
-    <!-- data:, means "an empty piece of plain text." The browser has nothing to download, and since it isn't a real image, it simply fails to render one. Combined with display: none, nothing ever shows. -->
+   
 
     <script>
-      async function getRandomArt() { // Defines the function. async lets it use await inside, so it can wait for the API without freezing the page.
-        const page = Math.floor(Math.random() * 1000) + 1; //Picks a random whole number from 1 to 1000. Math.random() gives a decimal between 0 and 1, multiplying by 1000 stretches it, Math.floor rounds down, and + 1 shifts the range from 0-999 to 1-1000.
+      async function getRandomArt() { 
+        const page = Math.floor(Math.random() * 1000) + 1; 
         const url = `https://api.artic.edu/api/v1/artworks/search?query[term][is_public_domain]=true&limit=1&page=${page}&fields=image_id`;
-        // Builds the API request address: query[term][is_public_domain]=true only includes public domain artworks. 
-        // limit=1 returns one artwork per page. 
-        // page=${page} uses the random number, so each page is a different artwork.
-        // fields=image_id asks for only the image ID, nothing else.
+      
 
 
-        try { // Starts a block that catches errors, so a failure doesn't break the page.
-          const json = await (await fetch(url)).json(); //Two steps in one line. The inner await fetch(url) sends the request and waits for the response. The outer await ... .json() waits while the response is converted into a JavaScript object.
-          const id = json.data?.[0]?.image_id; //Reaches into the result for the first artwork's image_id. The ?. means "if this doesn't exist, stop and return undefined instead of crashing." That's what protects against empty results.
-          if (!id) return; // no image this time, just click again
+        try { 
+          const json = await (await fetch(url)).json(); 
+          const id = json.data?.[0]?.image_id;  
+          if (!id) return; 
 
-          const img = document.getElementById("art"); //Finds the <img> element on the page by its id.
-          img.src = `${json.config.iiif_url}/${id}/full/843,/0/default.jpg`; //Sets the image address. he API supplies the base image server URL in json.config.iiif_url, and the rest requests the full image, 843 pixels wide, in default quality, as a JPG.
-          img.style.display = "block"; //Makes the hidden image visible. block is also what allows margin: 0 auto to center it.
+          const img = document.getElementById("art"); 
+          img.src = `${json.config.iiif_url}/${id}/full/843,/0/default.jpg`; 
+          img.style.display = "block"; 
         } catch (e) {
-          console.error(e); //If anything in the try block fails, such as a network error, this logs the problem to the browser console instead of crashing.
-
-          //const declares a variable that can't be reassigned after it's set, while let allows reassignment. Every variable in this code (page, url, json, id, img) gets assigned once and never changes, so const is the better fit.
+          console.error(e); 
         }
       }
     </script>

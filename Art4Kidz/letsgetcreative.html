@@ -44,8 +44,6 @@
             <script>
                 function creative() {
                     let myList = ["CRAYONS!&#128397;", "MARKERS!&#128394;", "PAINT!&#127912;", "PENCILS!&#9999;", "PLAY-DOH!&#128992;", "SLIME!&#129440;", "CHALK!&#129521;"];
-                    //Math.random gives you a random decimal number, then multiplied by list length, which is 7, gives you something between 0-7.  
-                    //Math.floor will remove the decimal so it's a whole number, and then this number corresponds to the position of the word in the list.
                     let randomIndex = Math.floor(Math.random() * myList.length);
                     document.getElementById("demo").innerHTML = myList[randomIndex];
                 }
