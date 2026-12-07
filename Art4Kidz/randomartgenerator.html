@@ -31,9 +31,7 @@
       <h3>Let's get inspired and explore some art! </h3>
 
       <p>Click the button below to see art from the Art Institute of Chicago and
-        spend 5-10 minutes looking at the image. What materials do you think were used? What do you notice about the
-        style?
-        When do you think this was created? What is something that you like or that you don't like?
+        spend 5-10 minutes looking at the image. 
       </p>
 </div>
 
@@ -46,8 +44,7 @@
       async function getRandomArt() { 
         const page = Math.floor(Math.random() * 1000) + 1; 
         const url = `https://api.artic.edu/api/v1/artworks/search?query[term][is_public_domain]=true&limit=1&page=${page}&fields=image_id`;
-      
-
+    
 
         try { 
           const json = await (await fetch(url)).json(); 
