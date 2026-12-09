@@ -27,7 +27,7 @@ body {
     box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
     padding: 10px;
     box-sizing: border-box;
-}
+} 
 
 #pageheader {
     font-family: 'Fredoka', sans-serif;
@@ -77,11 +77,11 @@ a:active {
 
 #aboutsection {
     max-width: 700px;
-    margin: 0 auto;
+    margin: 0 auto; 
     display: flex;
     flex-direction: column;
     gap: 45px;
-}
+} 
 
 .card {
     display: flex;
@@ -105,6 +105,11 @@ a:active {
     text-align:center;
 }
 
+#homepagepic {
+    width:75%; 
+    height: auto;
+}
+
 #aboutpic1 {
     width: 220px;
     max-width: 65%;
@@ -122,8 +127,9 @@ a:active {
     box-shadow: 0 8px 16px rgba(147, 14, 199, 0.3);
 }
 
+
 table {
-    border-collapse: collapse;
+    border-collapse: collapse; 
     margin: 20px auto;
     width: 80%;
     max-width: 600px;
@@ -135,11 +141,22 @@ table, th, td {
     padding: 10px;
 }
 
+.logo {
+    width: 80px;
+    height: auto;
+}
+
+#art {
+    max-width: 30%;
+    display: none;
+    margin: 0 auto;
+}
+
 .button {
     font-family: 'Fredoka', sans-serif;
     background-color: rgb(235, 105, 252);
     color: rgb(16, 1, 1);
-    padding: 15px 30px;
+    padding: 15px 30px; 
     font-size: 1rem;
     border-radius: 50px;
 }
